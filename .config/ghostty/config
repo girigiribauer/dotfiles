@@ -1,0 +1,12 @@
+theme = tokyonight
+
+window-width = 214
+window-height = 66
+window-position-x = 0
+window-position-y = 0
+
+background = #000000
+background-opacity = 0.65
+background-blur-radius = 8
+font-family = "Cica"
+
