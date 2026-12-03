@@ -2,12 +2,8 @@
 # $HOME/.zsh/tmux.zsh
 # ---------------------------------------------------------------------------- #
 
-if ! $(tmux has-session -t works 2> /dev/null)
+if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ "$TERM_PROGRAM" == "ghostty" ]]
 then
-  tmux new -s works
-fi
-
-if [ -z "$TMUX" ]
-then
+  tmux has-session -t works 2>/dev/null || tmux new -s works
   tmux attach -t works
 fi

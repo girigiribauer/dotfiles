@@ -23,3 +23,8 @@ log/*.log
 *.log
 *.swp
 *~
+
+**/.claude/
+
+
+**/.claude/settings.local.json

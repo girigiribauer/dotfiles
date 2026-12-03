@@ -1,3 +1,6 @@
+# basics
+set wrap-lines = yes
+
 # copy commit id
 bind main C @bash -c "echo -n '%(commit)' | pbcopy"
 

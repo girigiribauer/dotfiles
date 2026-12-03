@@ -85,6 +85,8 @@ set tabpagemax=128
 
 set t_BE=
 
+set re=0
+
 if has("nvim")
   if exists("$PYENV_ROOT")
     let g:python_host_prog = $PYENV_ROOT . '/shims/python'
@@ -94,3 +96,4 @@ if has("nvim")
     let g:python3_host_prog = '/usr/local/bin/python3'
   endif
 endif
+

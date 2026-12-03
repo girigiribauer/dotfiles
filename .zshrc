@@ -84,7 +84,6 @@ plugins=(
   globalias
   gnu-utils
   history
-  npx
   rsync
   tig
   tmux # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/tmux#aliases
@@ -94,6 +93,9 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
+bgnotify() {
+  terminal-notifier -message "$2" -title "$1" -activate com.mitchellh.ghostty >/dev/null 2>&1 &!
+}
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -101,12 +103,7 @@ source $ZSH/oh-my-zsh.sh
 # You may need to manually set your language environment
 export LANG=en_US.UTF-8
 
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
+export EDITOR='vim'
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -125,8 +122,30 @@ source ~/.zsh/basic.zsh
 source ~/.zsh/history.zsh
 source ~/.zsh/tmux.zsh
 
+# pnpm
+export PNPM_HOME="/Users/y/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# Added by Antigravity
+export PATH="/Users/y/.antigravity/antigravity/bin:$PATH"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/y/.cache/lm-studio/bin"
+
+# uv
+source $HOME/.local/bin/env
+
+export NCNN_DIR=/Users/y/works/bluesky/ncnn/install
+
+source /Users/y/.config/op/plugins.sh
+
 # for private settings
 if [ -e "$HOME/.zshrc.local" ]
 then
   source "$HOME/.zshrc.local"
 fi
+

@@ -6,7 +6,7 @@
 OS 周りのセットアップが終わったら、ターミナルを開いて以下を入力します。
 
 ```
-git clone https://github.com/girigiribauer/dotfiles
+git clone https://github.com/girigiribauer/dotfiles.git
 ```
 
 さらに、必要に応じてシンボリックリンクを貼ります。

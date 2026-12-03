@@ -4,7 +4,7 @@
   bare = false
   excludesfile = ~/.gitignore
   editor = vim
-  pager = lv -c
+  pager = less
   autocrlf = false
 [clean]
   requireforce = true
@@ -16,7 +16,7 @@
   pager = true
   showbranch = always
   status = always
-  ui = always
+	ui = auto
 [diff]
   external = "d() { vimdiff "$2" "$5"; }; d"
   tool = vimdiff # for `git difftool`
@@ -31,7 +31,7 @@
 [pager]
   diff = # for `git diff`
 [pull]
-  rebase = preserve
+  rebase = merges
 [push]
   default = current
 [alias]
@@ -55,6 +55,7 @@
     fi; \
     git archive --format=zip -o ${FILENAME} HEAD --worktree-attributes `git diff --diff-filter=AMCR --name-only ${COMMITID} HEAD --`; \
   };zip"
+  unstage = reset HEAD
 [include]
   path = ~/.gitconfig.local
 [filter "lfs"]
@@ -62,3 +63,11 @@
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+	required = true
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	clean = git-lfs clean -- %f
+[init]
+	defaultBranch = main
+[user]
+	useConfigOnly = true
